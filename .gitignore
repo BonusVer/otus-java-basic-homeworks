@@ -1,0 +1,9 @@
+target/
+.idea/
+.gigaide/
+*.ivs
+*.iml
+*.ipr
+
+### Mac OS ###
+.DS_Store
