@@ -1,6 +1,8 @@
 package ru.otus.java.basic.homeworks.homework5;
 
 import java.util.Arrays;
+import java.util.Map;
+
 //При выполнеии данного ДЗ ни одна ИИ не пострадала (не была использована)))
 public class Homework5Star {
     static void main() {
@@ -35,64 +37,59 @@ public class Homework5Star {
     }
 
     public static void sumArrays(int[] arrA, int[] arrB, int[] arrC) {
-        //Эквивалент int maxLength = Math.Max(arrA, (Math.max(arrB, arrC)); но до этого допер уже после решения задачи, так что оставил так...
-        int[] arrLengths = new int[] {arrA.length, arrB.length, arrC.length};
-        Arrays.sort(arrLengths);
-        int[] arrR = new int[arrLengths[arrLengths.length-1]];
-        for (int i = 0; i < arrLengths[arrLengths.length-1]; i++) {
-            if (arrA.length > i) {
-                arrR[i] += arrA[i];
-            }
-            if (arrB.length > i) {
-                arrR[i] += arrB[i];
-            }
-            if (arrC.length > i) {
-                arrR[i] += arrC[i];
-            }
+        int maxLength = Math.max(arrA.length, Math.max(arrB.length, arrC.length));
+        int[] arrR = new int[maxLength];
+        for (int i = 0; i < arrA.length; i++) {
+            arrR[i] += arrA[i];
+        }
+        for (int i = 0; i < arrB.length; i++) {
+            arrR[i] += arrB[i];
+        }
+        for (int i = 0; i < arrC.length; i++) {
+            arrR[i] += arrC[i];
         }
         System.out.println(Arrays.toString(arrR));
     }
 
     public static void isPointInArr(int [] arr) {
-        int left = 0;
-        int right = 0;
-        for (int i = 0; i <= arr.length-1; i++) {
-            left += arr[i];
-            for (int j = i+1; j < arr.length; j++) {
-                right += arr[j];
-            }
-            if (left == right) {
-                System.out.println("Array has a point");
-                break;
-            }
-            right = 0;
+        int sumL=0;
+        int sumR = 0;
+        for (int i = 0; i < arr.length; i++) {
+            sumR += arr[i];
         }
-        if (left!=right) System.out.println("Array hasn't a point");
+        for (int i = 0; i < arr.length; i++) {
+            sumL += arr[i];
+            sumR -= arr[i];
+            if (sumL == sumR) {
+                System.out.println("Array has a point in index at: " + i + " = " + sumL);
+                return;
+            }
+        }
+
+        System.out.println("Array hasn't a point");
     }
 
     public static void isOrderedArr(int[] arr, boolean desc) {
-        if (desc){
+        boolean isOrdered = true;
+        if (desc) {
             for (int i = 0; i < arr.length-1; i++) {
-                if (arr[i] >= arr[i+1]) {
-                    if (i == arr.length-2) {
-                        System.out.println("Array is order in desc");
-                    }
-                } else {
-                    System.out.println("Array isn't ordered");
+                if (arr[i] < arr[i+1]) {
+                    isOrdered = false;
                     break;
                 }
             }
         } else {
             for (int i = 0; i < arr.length-1; i++) {
-                if (arr[i] <= arr[i+1]) {
-                    if (i == arr.length-2) {
-                        System.out.println("Array is order in asc");
-                    }
-                } else {
-                    System.out.println("Array isn't ordered");
+                if (arr[i] > arr[i+1]) {
+                    isOrdered = false;
                     break;
                 }
             }
+        }
+        if (isOrdered) {
+            System.out.println("Array is ordered");
+        } else {
+            System.out.println("Array isn't ordered");
         }
     }
 
